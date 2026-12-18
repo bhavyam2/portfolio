@@ -48,3 +48,11 @@ test('projects have unique names and complete write-ups', () => {
     assert.ok(statSync('dist/' + photo.src).isFile());
   }
 });
+
+test('the experience index points to every role in reading order', () => {
+  const anchors = Array.from(html.matchAll(/href="#(job-[\w-]+)"/g), m => m[1]);
+  const roles = Array.from(html.matchAll(/<details id="(job-[\w-]+)"/g), m => m[1]);
+  assert.ok(roles.length > 1);
+  assert.deepEqual(anchors, roles);
+  assert.match(html, /class="return-top [^"]+" href="#top"/);
+});

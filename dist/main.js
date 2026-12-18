@@ -21,19 +21,55 @@ document.addEventListener('click',e=>{if(!menu.contains(e.target)) showMenu(fals
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape' && menu.getAttribute('aria-expanded')==='true'){showMenu(false);menu.focus()}
 });
-const links = all('nav a');
-function highlight(){
-  const current = links.filter(a=>one(a.hash).getBoundingClientRect().top < innerHeight*.38).pop();
-  const bottom = scrollY + innerHeight >= root.scrollHeight - 4;
-  links.forEach(a=>{
-    const selected = bottom ? a.hash === '#contact' : a === current;
-    a.classList.toggle('current', selected);
-    if (selected) a.setAttribute('aria-current', 'location');
-    else a.removeAttribute('aria-current');
-  });
+// Leave scrolling native. Only the role index sticks, within the experience section.
+const links = all('#nav a');
+const roleLinks = all('.job-index a');
+const jobs = roleLinks.map(link => one(link.hash));
+const experience = one('#experience');
+const backToTop = one('.return-top');
+const desktop = window.matchMedia?.('(min-width: 901px)');
+let mobileOpen = jobs.map(job => job.open);
+
+function selectLink(list, current) {
+  for (const link of list) {
+    const selected = link === current;
+    if (link.classList.contains('current') === selected) continue;
+    link.classList.toggle('current', selected);
+    if (selected) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
 }
-window.addEventListener('scroll',highlight,{passive:true});
-window.addEventListener('resize',highlight);
+
+function highlight() {
+  const marker = innerHeight * .38;
+  const bottom = scrollY + innerHeight >= root.scrollHeight - 4;
+  const current = links.filter(link => one(link.hash).getBoundingClientRect().top <= marker).pop();
+  const active = jobs.filter(job => job.getBoundingClientRect().top <= marker).length - 1;
+  selectLink(links, bottom ? links[links.length - 1] : current);
+  selectLink(roleLinks, roleLinks[Math.max(0, active)]);
+  backToTop.hidden = scrollY < innerHeight * .85;
+}
+
+function openLinkedJob() {
+  const target = jobs.find(job => '#' + job.id === location.hash);
+  if (target) target.open = true;
+}
+
+function layoutJobs() {
+  const wide = desktop?.matches ?? false;
+  if (wide) mobileOpen = jobs.map(job => job.open);
+  experience.classList.toggle('wide', wide);
+  jobs.forEach((job, index) => { job.open = wide || mobileOpen[index]; });
+  openLinkedJob();
+  highlight();
+}
+layoutJobs();
+desktop?.addEventListener('change', layoutJobs);
+window.addEventListener('hashchange', openLinkedJob);
+window.addEventListener('pageshow', highlight);
+window.addEventListener('scroll', highlight, { passive: true });
+window.addEventListener('resize', highlight);
+jobs.forEach(job => job.addEventListener('toggle', highlight));
 
 for(const {src,alt} of photos){
   const image = new Image();
@@ -61,6 +97,19 @@ projects.forEach((p,index)=>{
   card.onclick=()=>showProject(p);
   one(index<4?'.cards':'#more-projects').append(card);
 });
+// Reveal each section on entry without hiding it when scripting is unavailable.
+if (window.IntersectionObserver && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('arrived');
+      reveal.unobserve(entry.target);
+    }
+  });
+  all('#about > div, #skills > *, .jobs details, #projects .card, #contact .wrap')
+    .forEach(item => reveal.observe(item));
+}
+
 const more=one('.more');
 more.onclick=()=>{
   const expand=one('#more-projects').hidden;

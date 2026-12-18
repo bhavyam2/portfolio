@@ -29,9 +29,9 @@
 <div class="intro">
 <div class="hero wrap">
 <div class="hello">
-<div class="location"><svg aria-hidden="true" class="icon map" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1116 0Z"/><circle cx="12" cy="10" r="2.7"/></svg> Davis, California</div>
+<div class="location"><svg aria-hidden="true" class="icon map" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1116 0Z"/><circle cx="12" cy="10" r="2.7"/></svg> Bay Area, California</div>
 <h1>Bhavya <span>Mehrotra<svg aria-hidden="true" viewBox="0 0 600 30" preserveAspectRatio="none"><path fill="var(--yellow)" d="M2 18Q196 -4 489 3Q588 5 600 14Q460 6 352 12Q561 11 583 21Q322 13 49 29L66 24L0 28L19 23Z"/></svg></span></h1>
-<p class="lead">Computer science student at <strong>UC Davis</strong> building AI infrastructure and developer tools.</p>
+<p class="lead">I study computer science at <strong>UC Davis</strong>. When I’m not building developer tools or testing GPU code, you’ll probably find me at the gym.</p>
 <div class="social"><a class="primary lift" href="#projects"><svg aria-hidden="true" class="icon folder" viewBox="0 0 24 24"><path d="M2 18V6a2 2 0 012-2h5l2 3h9a2 2 0 012 2v9a2 2 0 01-2 2H4a2 2 0 01-2-2ZM3 10h18"/></svg>View projects</a>
 <a class="circle lift" href="https://github.com/bhavyam2" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" class="icon git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.57.1.78-.25.78-.55v-2.13c-3.19.7-3.86-1.36-3.86-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.09 1.76 1.19 1.76 1.19 1.02 1.75 2.69 1.24 3.35.95.1-.74.4-1.24.73-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.1-.12-.3-.51-1.47.11-3.05 0 0 .97-.31 3.16 1.18a11.1 11.1 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.41-2.69 5.38-5.24 5.67.41.36.78 1.06.78 2.14v3.13c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .8"/></svg></a>
 <a class="circle lift" href="https://www.linkedin.com/in/bhavya-mehrotra1/" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true" class="icon linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 1.5h18A1.5 1.5 0 0122.5 3v18a1.5 1.5 0 01-1.5 1.5H3A1.5 1.5 0 011.5 21V3A1.5 1.5 0 013 1.5zm2 8v10h3v-10zm1.5-5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 000-3.6zm4 5v10h3v-5c0-3.1 3.5-3.3 3.5 0v5h3v-6c0-5.2-5.1-4.9-6.5-2.8V9.5z"/></svg></a>
@@ -95,24 +95,70 @@
 </div>
 <div class="wrap">
 <section id="about"><div><div class="kicker">About</div><h2>Hi, I’m Bhavya.</h2></div>
-<div class="bio"><p>I grew up in San Ramon, California. Before I wrote software for GPUs, I spent a lot of time trying to get a VEX robot to do the same thing twice. My team made it to Worlds three times.</p>
-<p>Now I study computer science at UC Davis and work on GPU communication at Berkeley’s Sky Computing Lab. I’m especially interested in what makes a benchmark trustworthy. A fast result doesn’t mean much if the data never arrived.</p>
-<p>Outside of code, I’ve competed in taekwondo and taught middle schoolers how to build robots.</p>
+<div class="bio"><p>I grew up in San Ramon, California. My first taste of engineering was trying to get a VEX robot to do the same thing twice. My team made it to Worlds three times.</p>
+<p>At Berkeley’s Sky Computing Lab, I work on GPU communication. I like figuring out why a system is slow, or why a benchmark says it’s fast when the data never arrived.</p>
+<p>Working out is one of my favorite parts of the day. I got into training through taekwondo in fourth grade, went on to win silver in sparring at nationals, and helped teach classes as an assistant instructor.</p>
 <div class="education"><strong>University of California, Davis</strong><span>B.S. Computer Science · Expected December 2027</span></div></div>
 <div id="photos" hidden></div></section>
 <section id="skills"><div><div class="kicker">Skills</div><h2>My toolkit</h2></div>
 <dl><div><dt>Languages</dt><dd>Python, C, C++, Go, TypeScript, JavaScript, Java, SQL</dd></div><div><dt>AI & systems</dt><dd>CUDA, RDMA, PyTorch, Modal, MCP</dd></div><div><dt>Web</dt><dd>React, Next.js, SvelteKit, Node.js, FastAPI</dd></div><div><dt>Data & infrastructure</dt><dd>PostgreSQL, Drizzle, Docker, Kubernetes, Cloudflare R2, Grafana</dd></div></dl></section>
-<section id="experience"><div class="kicker">Experience</div><h2>Where I’ve worked</h2><div class="jobs"><details open><summary><span><strong>UC Berkeley Sky Computing Lab</strong><span>Undergraduate Researcher</span></span><span class="date">May 2026 – Present</span><span class="toggle"></span></summary>
-<div class="job"><p>I test CUDA and RDMA code written by language models. Some of the fastest runs turned out to be incomplete transfers, so I added checks for every byte that should have arrived.</p>
-<p>I connected eight models to a shared test harness that sends compiler and runtime errors back to the model and reruns the fix. The same workflows measure correctness, latency, and throughput across NVIDIA and AMD GPUs and InfiniBand networks.</p><a href="https://github.com/uccl-project/llm-for-gpu-comm">GPU benchmark</a></div></details>
-<details ><summary><span><strong>Mercor</strong><span>Software Engineer · Contract</span></span><span class="date">Jan 2026 – Present</span><span class="toggle"></span></summary>
-<div class="job"><p>I wrote guidelines and test cases to evaluate responses from Mercor’s internal language models. Our project manager reported a 55% increase in evaluation throughput across the team.</p></div></details>
-<details ><summary><span><strong>AggieWorks</strong><span>Software Engineer</span></span><span class="date">Jan – Jun 2026</span><span class="toggle"></span></summary>
-<div class="job"><p>I shipped event RSVPs and built admin tools for Clubly, a platform used by 30,000+ people across 300+ campus organizations.</p>
-<p>I worked with designers and club officers on what they needed to run an event. Behind the scenes, I refactored the PostgreSQL schema and Drizzle queries, cutting average query latency by 35%. I also automated tests and Docker deployments.</p><a href="https://clubly.org">Clubly</a></div></details>
-<details ><summary><span><strong>NASA/JAXA Kibo Challenge</strong><span>Embedded Software & Research Lead</span></span><span class="date">May 2024 – Jun 2025</span><span class="toggle"></span></summary>
-<div class="job"><p>Our team placed second in the U.S. in the Kibo Robot Programming Challenge. I worked on getting Astrobee through a simulated space station without collisions.</p>
-<p>I wrote recovery routines for sensor, positioning, and network failures. Across more than 200 simulations, our path planner reduced collisions by 40% and shortened the average route by 18%.</p></div></details></div></section>
+<section id="experience" aria-labelledby="experience-title">
+<aside class="job-index">
+  <div class="kicker">Experience</div>
+  <h2 id="experience-title">Where I’ve worked</h2>
+  <ol aria-label="Roles">
+    <li><a href="#job-berkeley"><strong>UC Berkeley</strong><span>Undergraduate Researcher</span></a></li>
+    <li><a href="#job-mercor"><strong>Mercor</strong><span>Software Engineer · Contract</span></a></li>
+    <li><a href="#job-aggieworks"><strong>AggieWorks</strong><span>Software Engineer</span></a></li>
+    <li><a href="#job-kibo"><strong>NASA/JAXA</strong><span>Embedded Software & Research Lead</span></a></li>
+  </ol>
+</aside>
+<div class="jobs">
+  <details id="job-berkeley" open>
+    <summary><span><strong>UC Berkeley Sky Computing Lab</strong><span>Undergraduate Researcher</span></span><span class="date">May 2026 – Present</span><span class="toggle"></span></summary>
+    <div class="job">
+      <div class="job-heading"><span class="date">May 2026 – Present</span>
+        <h3>UC Berkeley Sky Computing Lab</h3><strong>Undergraduate Researcher</strong>
+      </div>
+      <p>I test CUDA and RDMA code written by language models. Some of the fastest runs turned out to be incomplete transfers, so I added checks for every byte that should have arrived.</p>
+<p>I connected eight models to a shared test harness that sends compiler and runtime errors back to the model and reruns the fix. The same workflows measure correctness, latency, and throughput across NVIDIA and AMD GPUs and InfiniBand networks.</p><a href="https://github.com/uccl-project/llm-for-gpu-comm">GPU benchmark</a>
+      <ul class="job-tags" aria-label="Skills"><li>Python</li><li>C++</li><li>CUDA</li><li>RDMA</li></ul>
+    </div>
+  </details>
+  <details id="job-mercor">
+    <summary><span><strong>Mercor</strong><span>Software Engineer · Contract</span></span><span class="date">Jan 2026 – Present</span><span class="toggle"></span></summary>
+    <div class="job">
+      <div class="job-heading"><span class="date">Jan 2026 – Present</span>
+        <h3>Mercor</h3><strong>Software Engineer · Contract</strong>
+      </div>
+      <p>I wrote guidelines and test cases to evaluate responses from Mercor’s internal language models. Our project manager reported a 55% increase in evaluation throughput across the team.</p>
+      <ul class="job-tags" aria-label="Skills"><li>Model evaluation</li><li>Test design</li></ul>
+    </div>
+  </details>
+  <details id="job-aggieworks">
+    <summary><span><strong>AggieWorks</strong><span>Software Engineer</span></span><span class="date">Jan – Jun 2026</span><span class="toggle"></span></summary>
+    <div class="job">
+      <div class="job-heading"><span class="date">Jan – Jun 2026</span>
+        <h3>AggieWorks</h3><strong>Software Engineer</strong>
+      </div>
+      <p>I shipped event RSVPs and built admin tools for Clubly, a platform used by 30,000+ people across 300+ campus organizations.</p>
+<p>I worked with designers and club officers on what they needed to run an event. Behind the scenes, I refactored the PostgreSQL schema and Drizzle queries, cutting average query latency by 35%. I also automated tests and Docker deployments.</p><a href="https://clubly.org">Clubly</a>
+      <ul class="job-tags" aria-label="Skills"><li>SvelteKit</li><li>Node.js</li><li>PostgreSQL</li></ul>
+    </div>
+  </details>
+  <details id="job-kibo">
+    <summary><span><strong>NASA/JAXA Kibo Challenge</strong><span>Embedded Software & Research Lead</span></span><span class="date">May 2024 – Jun 2025</span><span class="toggle"></span></summary>
+    <div class="job">
+      <div class="job-heading"><span class="date">May 2024 – Jun 2025</span>
+        <h3>NASA/JAXA Kibo Challenge</h3><strong>Embedded Software & Research Lead</strong>
+      </div>
+      <p>Our team placed second in the U.S. in the Kibo Robot Programming Challenge. I worked on getting Astrobee through a simulated space station without collisions.</p>
+<p>I wrote recovery routines for sensor, positioning, and network failures. Across more than 200 simulations, our path planner reduced collisions by 40% and shortened the average route by 18%.</p>
+      <ul class="job-tags" aria-label="Skills"><li>Robotics</li><li>Path planning</li><li>Simulation</li></ul>
+    </div>
+  </details>
+</div>
+</section>
 <section id="projects"><div class="kicker">Projects</div><h2>Selected work</h2><div class="cards"></div>
 <button class="more lift" aria-expanded="false" aria-controls="more-projects">More projects</button><div class="cards" id="more-projects" hidden></div></section>
 </div>
@@ -123,6 +169,9 @@
 <a class="resume lift" href="Bhavya-Mehrotra-Resume.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v14H5V2h1zm8 1v5h5M8.5 12h7m-7 4h5"/></svg>Résumé</a>
 <a href="#top">Back to top</a></footer></div></section>
 </main>
+<a class="return-top circle lift" href="#top" aria-label="Back to top" hidden>
+  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></svg>
+</a>
 <dialog id="project" aria-labelledby="project-name"><button class="dismiss circle" aria-label="Close project"><svg aria-hidden="true" class="icon close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button><div class="content"></div></dialog>
 <dialog id="game" aria-labelledby="game-title"><button class="dismiss circle" aria-label="Close game"><svg aria-hidden="true" class="icon close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button><div class="kicker">Mini game</div><h2 id="game-title">Cache Hit</h2><p>Flip two chips at a time to find all six pairs.</p><div class="grid"></div><div class="score"><span aria-live="polite"></span><button class="restart lift">Restart</button></div></dialog>
 </body></html>
