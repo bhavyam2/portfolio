@@ -12,17 +12,23 @@ theme.onclick = () => {
   labelTheme();
 };
 const menu = one('button.menu');
+const nav = one('nav');
+const links = all('#nav a');
 function showMenu(open){
   menu.setAttribute('aria-expanded',String(open));
-  one('nav').classList.toggle('open',open);
+  nav.classList.toggle('open',open);
+  // The links precede the mobile toggle, so Tab would otherwise skip them.
+  if(open) links[0]?.focus({preventScroll:true});
 }
 menu.onclick = () => showMenu(menu.getAttribute('aria-expanded') !== 'true');
+document.addEventListener('focusin',e=>{
+  if(nav.classList.contains('open') && !nav.contains(e.target) && !menu.contains(e.target)) showMenu(false);
+});
 document.addEventListener('click',e=>{if(!menu.contains(e.target)) showMenu(false)});
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape' && menu.getAttribute('aria-expanded')==='true'){showMenu(false);menu.focus()}
 });
 // Leave scrolling native. Only the role index sticks, within the experience section.
-const links = all('#nav a');
 const roleLinks = all('.job-index a');
 const jobs = roleLinks.map(link => one(link.hash));
 const experience = one('#experience');
