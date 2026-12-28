@@ -11,6 +11,20 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch{}</script>
 <script src="content.js" defer></script>
 <script src="main.js" defer></script>
+<script>
+// Count only production visits. Keep query strings and section anchors out of reports.
+if (location.origin === 'https://bhavyam-mu.vercel.app' && !window.va) {
+  window.va = function () { (window.vaq = window.vaq || []).push(arguments); };
+  window.va('beforeSend', event => ({
+    ...event,
+    url: event.url.split(/[?#]/, 1)[0]
+  }));
+  const analytics = document.createElement('script');
+  analytics.async = true;
+  analytics.src = '/_vercel/insights/script.js';
+  document.head.append(analytics);
+}
+</script>
 </head>
 <body id="top">
 <a class="skip" href="#about">Skip introduction</a>
