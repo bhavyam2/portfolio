@@ -41,7 +41,9 @@ test('projects have unique names and complete write-ups', () => {
   for (const p of projects) {
     assert.ok(p.name && p.short && p.details.length && p.tags.length);
     if (p.repo) assert.match(p.repo, /^[\w.-]+\/[\w.-]+$/);
-    if (p.live) assert.equal(new URL(p.live).protocol, 'https:');
+    for (const url of [p.live, p.demo, p.submission]) {
+      if (url !== undefined) assert.equal(new URL(url).protocol, 'https:');
+    }
   }
   for (const photo of photos) {
     assert.ok(photo.alt.trim());
