@@ -88,8 +88,12 @@ const project = one('#project');
 function showProject(p){
   one('#project .content').innerHTML = `<div class="kicker">Project</div><h2 id="project-name">${p.name}</h2>
     ${p.details.map(t=>'<p>'+t+'</p>').join('')}
-    ${p.repo ? '<a class="primary lift" href="https://github.com/'+p.repo+'">View on GitHub</a>' : ''}
-    ${p.live?'<a href="'+p.live+'">Live dashboard</a>':''}`;
+    <div class="project-links">
+      ${p.repo ? '<a class="primary lift" href="https://github.com/'+p.repo+'">View on GitHub</a>' : ''}
+      ${p.live?'<a href="'+p.live+'">Live dashboard</a>':''}
+      ${p.demo ? '<a href="'+p.demo+'">Watch demo</a>' : ''}
+      ${p.submission ? '<a href="'+p.submission+'">Hackathon entry</a>' : ''}
+    </div>`;
   project.showModal();project.scrollTop=0;
 }
 projects.forEach((p,index)=>{

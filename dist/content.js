@@ -28,6 +28,16 @@ const projects = [
     ]
   },
   {
+    name:'Thread', repo:'aditya-chandrasekhar/Thread', tags:['MongoDB Atlas','Next.js','ElevenLabs'],
+    short:'Keeps track of promises and spots introductions you could make between people you’ve met.',
+    details:[
+      'I helped build Thread at MongoDB’s Persistent Context Sprint Hackathon. In our demo, Maya needs help with vector search, and you promise to send her a paper. Later, you meet Daniel, who works on exactly that problem.',
+      'We used ElevenLabs to transcribe conversations and Atlas Vector Search to match what one person needs with what someone else can offer. When Maya comes back, Thread reminds you to send the paper and suggests introducing her to Daniel.'
+    ],
+    demo:'https://www.loom.com/share/6c8beb2cd993460fbe9c32634430ccee',
+    submission:'https://cerebralvalley.ai/e/persistent-context-sprint-hackathon/hackathon/gallery/64'
+  },
+  {
     name:'Foreman', repo:'bhavyam2/Foreman',tags:['Python','FastAPI','PostgreSQL'],
     short:'A team of AI agents that divides a research question into tasks and streams each result back as it arrives.',
     details:[
